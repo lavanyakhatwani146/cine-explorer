@@ -17,7 +17,7 @@ const SearchResults = () => {
   const [hasMore, setHasMore] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [genres, setGenres] = useState<Genre[]>([]);
-  const [selectedGenre, setSelectedGenre] = useState<string>('');
+  const [selectedGenre, setSelectedGenre] = useState<string>('all');
   const { isAuthenticated } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -118,9 +118,11 @@ const SearchResults = () => {
   const handleGenreChange = (genreId: string) => {
     setSelectedGenre(genreId);
     setPage(1);
-    if (genreId) {
+    if (genreId && genreId !== "all") {
       navigate(`/search?genre=${genreId}`);
       fetchMoviesByGenre(genreId, 1, false);
+    } else {
+      navigate('/search');
     }
   };
 
@@ -130,7 +132,7 @@ const SearchResults = () => {
 
   useEffect(() => {
     if (query) {
-      setSelectedGenre('');
+      setSelectedGenre('all');
       searchMovies(query, 1, false);
     } else if (genreId) {
       setSelectedGenre(genreId);
@@ -193,7 +195,7 @@ const SearchResults = () => {
                 <SelectValue placeholder="Filter by genre" />
               </SelectTrigger>
               <SelectContent className="bg-cinema-card border-cinema-accent">
-                <SelectItem value="" className="text-cinema-text">All Genres</SelectItem>
+                <SelectItem value="all" className="text-cinema-text">All Genres</SelectItem>
                 {genres.map((genre) => (
                   <SelectItem 
                     key={genre.id} 
