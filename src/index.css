@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Movie Explorer Design System - Cinematic Experience */
+
+@layer base {
+  :root {
+    /* Cinematic Dark Theme - Enhanced */
+    --background: 210 30% 8%;
+    --foreground: 48 100% 95%;
+
+    --card: 210 25% 12%;
+    --card-foreground: 48 100% 95%;
+
+    --popover: 210 25% 12%;
+    --popover-foreground: 48 100% 95%;
+
+    --primary: 48 95% 65%;
+    --primary-foreground: 210 30% 8%;
+
+    --secondary: 210 20% 18%;
+    --secondary-foreground: 48 100% 95%;
+
+    --muted: 210 15% 16%;
+    --muted-foreground: 48 30% 75%;
+
+    --accent: 48 95% 65%;
+    --accent-foreground: 210 30% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 48 100% 95%;
+
+    --border: 210 20% 25%;
+    --input: 210 15% 16%;
+    --ring: 48 95% 65%;
+
+    --radius: 0.75rem;
+
+    /* Enhanced Cinema Colors */
+    --cinema-gold: 48 95% 65%;
+    --cinema-gold-light: 48 100% 75%;
+    --cinema-gold-dark: 48 85% 55%;
+    --cinema-dark: 210 30% 8%;
+    --cinema-dark-light: 210 25% 12%;
+    --cinema-card: 210 25% 12%;
+    --cinema-card-light: 210 20% 15%;
+    --cinema-accent: 210 20% 18%;
+    --cinema-accent-light: 210 15% 22%;
+    --cinema-text: 48 100% 95%;
+    --cinema-muted: 48 30% 75%;
+
+    /* Enhanced Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(210 30% 8%) 0%, hsl(210 25% 12%) 50%, hsl(210 20% 15%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(210 25% 12%) 0%, hsl(210 20% 15%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(48 95% 65%) 0%, hsl(48 100% 75%) 50%, hsl(48 90% 70%) 100%);
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(210 30% 8% / 0.7) 50%, hsl(210 30% 8% / 0.95) 100%);
+    --gradient-backdrop: radial-gradient(ellipse at center, hsl(210 25% 12%) 0%, hsl(210 30% 8%) 70%);
+
+    /* Enhanced Shadows */
+    --shadow-glow: 0 0 40px hsl(48 95% 65% / 0.4), 0 0 80px hsl(48 95% 65% / 0.2);
+    --shadow-card: 0 10px 40px hsl(210 30% 4% / 0.6), 0 4px 12px hsl(210 30% 4% / 0.4);
+    --shadow-elegant: 0 8px 25px hsl(210 30% 4% / 0.3);
+    --shadow-intense: 0 0 60px hsl(48 95% 65% / 0.6);
+
+    /* Enhanced Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-elastic: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  /* Sunset Glow Theme - Enhanced */
+  [data-theme="sunset"] {
+    --background: 15 35% 8%;
+    --foreground: 35 100% 95%;
+    --card: 15 30% 12%;
+    --primary: 25 100% 65%;
+    
+    --cinema-gold: 25 100% 65%;
+    --cinema-gold-light: 35 100% 75%;
+    --cinema-gold-dark: 15 90% 55%;
+    --cinema-dark: 15 35% 8%;
+    --cinema-dark-light: 15 30% 12%;
+    --cinema-card: 15 30% 12%;
+    --cinema-card-light: 15 25% 15%;
+    --cinema-accent: 15 25% 18%;
+    --cinema-accent-light: 15 20% 22%;
+    
+    --gradient-hero: linear-gradient(135deg, hsl(15 35% 8%) 0%, hsl(25 30% 12%) 50%, hsl(35 25% 15%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(15 30% 12%) 0%, hsl(25 25% 15%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(25 100% 65%) 0%, hsl(35 100% 75%) 50%, hsl(25 90% 70%) 100%);
+    --gradient-backdrop: radial-gradient(ellipse at center, hsl(15 30% 12%) 0%, hsl(15 35% 8%) 70%);
+    
+    --shadow-glow: 0 0 40px hsl(25 100% 65% / 0.5), 0 0 80px hsl(25 100% 65% / 0.3);
+    --shadow-intense: 0 0 60px hsl(25 100% 65% / 0.7);
+  }
+
+  /* Midnight Blue Theme - Enhanced */
+  [data-theme="midnight"] {
+    --background: 230 40% 8%;
+    --foreground: 200 100% 95%;
+    --card: 230 35% 12%;
+    --primary: 200 100% 70%;
+    
+    --cinema-gold: 200 100% 70%;
+    --cinema-gold-light: 190 100% 80%;
+    --cinema-gold-dark: 210 90% 60%;
+    --cinema-dark: 230 40% 8%;
+    --cinema-dark-light: 230 35% 12%;
+    --cinema-card: 230 35% 12%;
+    --cinema-card-light: 230 30% 15%;
+    --cinema-accent: 230 30% 18%;
+    --cinema-accent-light: 230 25% 22%;
+    
+    --gradient-hero: linear-gradient(135deg, hsl(230 40% 8%) 0%, hsl(220 35% 12%) 50%, hsl(210 30% 15%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(230 35% 12%) 0%, hsl(220 30% 15%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(200 100% 70%) 0%, hsl(190 100% 80%) 50%, hsl(200 90% 75%) 100%);
+    --gradient-backdrop: radial-gradient(ellipse at center, hsl(230 35% 12%) 0%, hsl(230 40% 8%) 70%);
+    
+    --shadow-glow: 0 0 40px hsl(200 100% 70% / 0.5), 0 0 80px hsl(200 100% 70% / 0.3);
+    --shadow-intense: 0 0 60px hsl(200 100% 70% / 0.7);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+
+  html {
+    background: var(--gradient-backdrop);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/20;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/70;
+  }
+}
+
+@layer components {
+  /* Movie card hover effects */
+  .movie-card {
+    @apply relative overflow-hidden rounded-lg transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .movie-card:hover {
+    @apply scale-105;
+    box-shadow: var(--shadow-intense);
+    transform: scale(1.05) translateY(-5px);
+  }
+
+  /* Gradient overlays */
+  .gradient-overlay {
+    background: var(--gradient-overlay);
+  }
+
+  /* Text glow effect */
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--cinema-gold) / 0.5);
+  }
+
+  /* Loading shimmer */
+  .shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .shimmer::before {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent, hsl(var(--cinema-gold) / 0.1), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* Floating animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+}
